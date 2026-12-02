@@ -1,6 +1,6 @@
 [package]
 name = "webkit2gtk"
-version = "3.0.0"
+version = "3.1.0"
 edition = "2021"
 categories = [ "api-bindings", "gui" ]
 description = "Rust bindings for webkit-gtk library"

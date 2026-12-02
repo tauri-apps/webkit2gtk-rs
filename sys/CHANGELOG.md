@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.1.0]
+
+- [`80d64c1`](https://github.com/tauri-apps/javascriptcore-rs/commit/80d64c1add1b1ef51b89e84ce25104514a5a800c) ([#170](https://github.com/tauri-apps/javascriptcore-rs/pull/170)) Update WebKit2 bindings to v2.52.
+
 ## [3.0.0]
 
 - [`8ddce5d`](https://github.com/tauri-apps/javascriptcore-rs/commit/8ddce5d4629655c9b6abf89ce14e4171402daf29) Bumped `gir` to `ee0e85140a6f` and regenerated bindings.
