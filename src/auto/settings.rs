@@ -61,6 +61,30 @@ impl Settings {
     assert_initialized_main_thread!();
     unsafe { ffi::webkit_settings_font_size_to_points(pixels) }
   }
+
+  //#[cfg(feature = "v2_42")]
+  //#[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  //#[doc(alias = "webkit_settings_get_all_features")]
+  //#[doc(alias = "get_all_features")]
+  //pub fn all_features() -> /*Ignored*/Option<FeatureList> {
+  //    unsafe { TODO: call ffi:webkit_settings_get_all_features() }
+  //}
+
+  //#[cfg(feature = "v2_42")]
+  //#[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  //#[doc(alias = "webkit_settings_get_development_features")]
+  //#[doc(alias = "get_development_features")]
+  //pub fn development_features() -> /*Ignored*/Option<FeatureList> {
+  //    unsafe { TODO: call ffi:webkit_settings_get_development_features() }
+  //}
+
+  //#[cfg(feature = "v2_42")]
+  //#[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  //#[doc(alias = "webkit_settings_get_experimental_features")]
+  //#[doc(alias = "get_experimental_features")]
+  //pub fn experimental_features() -> /*Ignored*/Option<FeatureList> {
+  //    unsafe { TODO: call ffi:webkit_settings_get_experimental_features() }
+  //}
 }
 
 impl Default for Settings {
@@ -193,6 +217,17 @@ impl SettingsBuilder {
     }
   }
 
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  pub fn enable_2d_canvas_acceleration(self, enable_2d_canvas_acceleration: bool) -> Self {
+    Self {
+      builder: self.builder.property(
+        "enable-2d-canvas-acceleration",
+        enable_2d_canvas_acceleration,
+      ),
+    }
+  }
+
   #[cfg(feature = "v2_2")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_2")))]
   #[cfg_attr(feature = "v2_32", deprecated = "Since 2.32")]
@@ -234,6 +269,7 @@ impl SettingsBuilder {
     }
   }
 
+  #[cfg_attr(feature = "v2_48", deprecated = "Since 2.48")]
   pub fn enable_dns_prefetching(self, enable_dns_prefetching: bool) -> Self {
     Self {
       builder: self
@@ -285,6 +321,7 @@ impl SettingsBuilder {
     }
   }
 
+  #[cfg_attr(feature = "v2_50", deprecated = "Since 2.50")]
   pub fn enable_hyperlink_auditing(self, enable_hyperlink_auditing: bool) -> Self {
     Self {
       builder: self
@@ -366,6 +403,7 @@ impl SettingsBuilder {
     }
   }
 
+  #[cfg_attr(feature = "v2_44", deprecated = "Since 2.44")]
   pub fn enable_offline_web_application_cache(
     self,
     enable_offline_web_application_cache: bool,
@@ -529,6 +567,7 @@ impl SettingsBuilder {
     }
   }
 
+  #[cfg_attr(feature = "v2_42", deprecated = "Since 2.42")]
   pub fn load_icons_ignoring_image_load_setting(
     self,
     load_icons_ignoring_image_load_setting: bool,
@@ -538,6 +577,16 @@ impl SettingsBuilder {
         "load-icons-ignoring-image-load-setting",
         load_icons_ignoring_image_load_setting,
       ),
+    }
+  }
+
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn math_font_family(self, math_font_family: impl Into<glib::GString>) -> Self {
+    Self {
+      builder: self
+        .builder
+        .property("math-font-family", math_font_family.into()),
     }
   }
 
@@ -629,6 +678,16 @@ impl SettingsBuilder {
     }
   }
 
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  pub fn webrtc_udp_ports_range(self, webrtc_udp_ports_range: impl Into<glib::GString>) -> Self {
+    Self {
+      builder: self
+        .builder
+        .property("webrtc-udp-ports-range", webrtc_udp_ports_range.into()),
+    }
+  }
+
   pub fn zoom_text_only(self, zoom_text_only: bool) -> Self {
     Self {
       builder: self.builder.property("zoom-text-only", zoom_text_only),
@@ -645,6 +704,13 @@ impl SettingsBuilder {
 }
 
 pub trait SettingsExt: IsA<Settings> + 'static {
+  //#[cfg(feature = "v2_46")]
+  //#[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  //#[doc(alias = "webkit_settings_apply_from_key_file")]
+  //fn apply_from_key_file(&self, key_file: /*Ignored*/&glib::KeyFile, group_name: &str) -> Result<(), glib::Error> {
+  //    unsafe { TODO: call ffi:webkit_settings_apply_from_key_file() }
+  //}
+
   #[cfg(feature = "v2_10")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_10")))]
   #[doc(alias = "webkit_settings_get_allow_file_access_from_file_urls")]
@@ -779,6 +845,19 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  #[doc(alias = "webkit_settings_get_enable_2d_canvas_acceleration")]
+  #[doc(alias = "get_enable_2d_canvas_acceleration")]
+  #[doc(alias = "enable-2d-canvas-acceleration")]
+  fn enables_2d_canvas_acceleration(&self) -> bool {
+    unsafe {
+      from_glib(ffi::webkit_settings_get_enable_2d_canvas_acceleration(
+        self.as_ref().to_glib_none().0,
+      ))
+    }
+  }
+
   #[cfg_attr(feature = "v2_32", deprecated = "Since 2.32")]
   #[cfg(feature = "v2_2")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_2")))]
@@ -831,6 +910,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_48", deprecated = "Since 2.48")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_get_enable_dns_prefetching")]
   #[doc(alias = "get_enable_dns_prefetching")]
   #[doc(alias = "enable-dns-prefetching")]
@@ -901,6 +982,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_50", deprecated = "Since 2.50")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_get_enable_hyperlink_auditing")]
   #[doc(alias = "get_enable_hyperlink_auditing")]
   #[doc(alias = "enable-hyperlink-auditing")]
@@ -1014,6 +1097,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_44", deprecated = "Since 2.44")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_get_enable_offline_web_application_cache")]
   #[doc(alias = "get_enable_offline_web_application_cache")]
   #[doc(alias = "enable-offline-web-application-cache")]
@@ -1195,6 +1280,14 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  //#[cfg(feature = "v2_42")]
+  //#[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  //#[doc(alias = "webkit_settings_get_feature_enabled")]
+  //#[doc(alias = "get_feature_enabled")]
+  //fn is_feature_enabled(&self, feature: /*Ignored*/&Feature) -> bool {
+  //    unsafe { TODO: call ffi:webkit_settings_get_feature_enabled() }
+  //}
+
   #[cfg(feature = "v2_16")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_16")))]
   #[doc(alias = "webkit_settings_get_hardware_acceleration_policy")]
@@ -1232,6 +1325,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_42", deprecated = "Since 2.42")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_get_load_icons_ignoring_image_load_setting")]
   #[doc(alias = "get_load_icons_ignoring_image_load_setting")]
   #[doc(alias = "load-icons-ignoring-image-load-setting")]
@@ -1242,6 +1337,17 @@ pub trait SettingsExt: IsA<Settings> + 'static {
           self.as_ref().to_glib_none().0,
         ),
       )
+    }
+  }
+
+  #[doc(alias = "webkit_settings_get_math_font_family")]
+  #[doc(alias = "get_math_font_family")]
+  #[doc(alias = "math-font-family")]
+  fn math_font_family(&self) -> Option<glib::GString> {
+    unsafe {
+      from_glib_none(ffi::webkit_settings_get_math_font_family(
+        self.as_ref().to_glib_none().0,
+      ))
     }
   }
 
@@ -1352,6 +1458,19 @@ pub trait SettingsExt: IsA<Settings> + 'static {
   fn user_agent(&self) -> Option<glib::GString> {
     unsafe {
       from_glib_none(ffi::webkit_settings_get_user_agent(
+        self.as_ref().to_glib_none().0,
+      ))
+    }
+  }
+
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  #[doc(alias = "webkit_settings_get_webrtc_udp_ports_range")]
+  #[doc(alias = "get_webrtc_udp_ports_range")]
+  #[doc(alias = "webrtc-udp-ports-range")]
+  fn webrtc_udp_ports_range(&self) -> Option<glib::GString> {
+    unsafe {
+      from_glib_none(ffi::webkit_settings_get_webrtc_udp_ports_range(
         self.as_ref().to_glib_none().0,
       ))
     }
@@ -1505,6 +1624,19 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  #[doc(alias = "webkit_settings_set_enable_2d_canvas_acceleration")]
+  #[doc(alias = "enable-2d-canvas-acceleration")]
+  fn set_enable_2d_canvas_acceleration(&self, enabled: bool) {
+    unsafe {
+      ffi::webkit_settings_set_enable_2d_canvas_acceleration(
+        self.as_ref().to_glib_none().0,
+        enabled.into_glib(),
+      );
+    }
+  }
+
   #[cfg_attr(feature = "v2_32", deprecated = "Since 2.32")]
   #[cfg(feature = "v2_2")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_2")))]
@@ -1555,6 +1687,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_48", deprecated = "Since 2.48")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_set_enable_dns_prefetching")]
   #[doc(alias = "enable-dns-prefetching")]
   fn set_enable_dns_prefetching(&self, enabled: bool) {
@@ -1625,6 +1759,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_50", deprecated = "Since 2.50")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_set_enable_hyperlink_auditing")]
   #[doc(alias = "enable-hyperlink-auditing")]
   fn set_enable_hyperlink_auditing(&self, enabled: bool) {
@@ -1732,6 +1868,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_44", deprecated = "Since 2.44")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_set_enable_offline_web_application_cache")]
   #[doc(alias = "enable-offline-web-application-cache")]
   fn set_enable_offline_web_application_cache(&self, enabled: bool) {
@@ -1897,6 +2035,13 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  //#[cfg(feature = "v2_42")]
+  //#[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  //#[doc(alias = "webkit_settings_set_feature_enabled")]
+  //fn set_feature_enabled(&self, feature: /*Ignored*/&Feature, enabled: bool) {
+  //    unsafe { TODO: call ffi:webkit_settings_set_feature_enabled() }
+  //}
+
   #[cfg(feature = "v2_16")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_16")))]
   #[doc(alias = "webkit_settings_set_hardware_acceleration_policy")]
@@ -1932,6 +2077,8 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_42", deprecated = "Since 2.42")]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_settings_set_load_icons_ignoring_image_load_setting")]
   #[doc(alias = "load-icons-ignoring-image-load-setting")]
   fn set_load_icons_ignoring_image_load_setting(&self, enabled: bool) {
@@ -1939,6 +2086,17 @@ pub trait SettingsExt: IsA<Settings> + 'static {
       ffi::webkit_settings_set_load_icons_ignoring_image_load_setting(
         self.as_ref().to_glib_none().0,
         enabled.into_glib(),
+      );
+    }
+  }
+
+  #[doc(alias = "webkit_settings_set_math_font_family")]
+  #[doc(alias = "math-font-family")]
+  fn set_math_font_family(&self, math_font_family: Option<&str>) {
+    unsafe {
+      ffi::webkit_settings_set_math_font_family(
+        self.as_ref().to_glib_none().0,
+        math_font_family.to_glib_none().0,
       );
     }
   }
@@ -2063,6 +2221,19 @@ pub trait SettingsExt: IsA<Settings> + 'static {
         self.as_ref().to_glib_none().0,
         application_name.to_glib_none().0,
         application_version.to_glib_none().0,
+      );
+    }
+  }
+
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  #[doc(alias = "webkit_settings_set_webrtc_udp_ports_range")]
+  #[doc(alias = "webrtc-udp-ports-range")]
+  fn set_webrtc_udp_ports_range(&self, udp_port_range: &str) {
+    unsafe {
+      ffi::webkit_settings_set_webrtc_udp_ports_range(
+        self.as_ref().to_glib_none().0,
+        udp_port_range.to_glib_none().0,
       );
     }
   }
@@ -2437,6 +2608,39 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  #[doc(alias = "enable-2d-canvas-acceleration")]
+  fn connect_enable_2d_canvas_acceleration_notify<F: Fn(&Self) + 'static>(
+    &self,
+    f: F,
+  ) -> SignalHandlerId {
+    unsafe extern "C" fn notify_enable_2d_canvas_acceleration_trampoline<
+      P: IsA<Settings>,
+      F: Fn(&P) + 'static,
+    >(
+      this: *mut ffi::WebKitSettings,
+      _param_spec: glib::ffi::gpointer,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(Settings::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"notify::enable-2d-canvas-acceleration".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          notify_enable_2d_canvas_acceleration_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
+    }
+  }
+
   #[cfg_attr(feature = "v2_32", deprecated = "Since 2.32")]
   #[cfg(feature = "v2_2")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_2")))]
@@ -2563,6 +2767,7 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_48", deprecated = "Since 2.48")]
   #[doc(alias = "enable-dns-prefetching")]
   fn connect_enable_dns_prefetching_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
     unsafe extern "C" fn notify_enable_dns_prefetching_trampoline<
@@ -2740,6 +2945,7 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_50", deprecated = "Since 2.50")]
   #[doc(alias = "enable-hyperlink-auditing")]
   fn connect_enable_hyperlink_auditing_notify<F: Fn(&Self) + 'static>(
     &self,
@@ -3011,6 +3217,7 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_44", deprecated = "Since 2.44")]
   #[doc(alias = "enable-offline-web-application-cache")]
   fn connect_enable_offline_web_application_cache_notify<F: Fn(&Self) + 'static>(
     &self,
@@ -3547,6 +3754,7 @@ pub trait SettingsExt: IsA<Settings> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_42", deprecated = "Since 2.42")]
   #[doc(alias = "load-icons-ignoring-image-load-setting")]
   fn connect_load_icons_ignoring_image_load_setting_notify<F: Fn(&Self) + 'static>(
     &self,
@@ -3572,6 +3780,36 @@ pub trait SettingsExt: IsA<Settings> + 'static {
         c"notify::load-icons-ignoring-image-load-setting".as_ptr(),
         Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
           notify_load_icons_ignoring_image_load_setting_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
+    }
+  }
+
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "math-font-family")]
+  fn connect_math_font_family_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+    unsafe extern "C" fn notify_math_font_family_trampoline<
+      P: IsA<Settings>,
+      F: Fn(&P) + 'static,
+    >(
+      this: *mut ffi::WebKitSettings,
+      _param_spec: glib::ffi::gpointer,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(Settings::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"notify::math-font-family".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          notify_math_font_family_trampoline::<Self, F> as *const (),
         )),
         Box_::into_raw(f),
       )
@@ -3860,6 +4098,36 @@ pub trait SettingsExt: IsA<Settings> + 'static {
         c"notify::user-agent".as_ptr(),
         Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
           notify_user_agent_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
+    }
+  }
+
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  #[doc(alias = "webrtc-udp-ports-range")]
+  fn connect_webrtc_udp_ports_range_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+    unsafe extern "C" fn notify_webrtc_udp_ports_range_trampoline<
+      P: IsA<Settings>,
+      F: Fn(&P) + 'static,
+    >(
+      this: *mut ffi::WebKitSettings,
+      _param_spec: glib::ffi::gpointer,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(Settings::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"notify::webrtc-udp-ports-range".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          notify_webrtc_udp_ports_range_trampoline::<Self, F> as *const (),
         )),
         Box_::into_raw(f),
       )

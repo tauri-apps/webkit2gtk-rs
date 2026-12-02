@@ -104,7 +104,11 @@ pub trait UserContentManagerExt: IsA<UserContentManager> + 'static {
   #[cfg(feature = "v2_40")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_40")))]
   #[doc(alias = "webkit_user_content_manager_register_script_message_handler_with_reply")]
-  fn register_script_message_handler_with_reply(&self, name: &str, world_name: &str) -> bool {
+  fn register_script_message_handler_with_reply(
+    &self,
+    name: &str,
+    world_name: Option<&str>,
+  ) -> bool {
     unsafe {
       from_glib(
         ffi::webkit_user_content_manager_register_script_message_handler_with_reply(

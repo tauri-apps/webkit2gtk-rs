@@ -74,6 +74,24 @@ version = "2.38"
 [package.metadata.system-deps.webkit2gtk_4_1.v2_40]
 version = "2.40"
 
+[package.metadata.system-deps.webkit2gtk_4_1.v2_42]
+version = "2.42"
+
+[package.metadata.system-deps.webkit2gtk_4_1.v2_44]
+version = "2.44"
+
+[package.metadata.system-deps.webkit2gtk_4_1.v2_46]
+version = "2.46"
+
+[package.metadata.system-deps.webkit2gtk_4_1.v2_48]
+version = "2.48"
+
+[package.metadata.system-deps.webkit2gtk_4_1.v2_50]
+version = "2.50"
+
+[package.metadata.system-deps.webkit2gtk_4_1.v2_52]
+version = "2.52"
+
 [lib]
 name = "webkit2gtk_sys"
 
@@ -84,7 +102,6 @@ system-deps = "9"
 [dependencies]
 bitflags = "^2.0"
 libc = "0.2"
-
 gtk-sys = "0.19"
 gdk-sys = "0.19"
 gio-sys = "0.22"
@@ -120,3 +137,9 @@ v2_34 = ["v2_32"]
 v2_36 = ["v2_34"]
 v2_38 = ["v2_36"]
 v2_40 = ["v2_38"]
+v2_42 = ["v2_40"]
+v2_44 = ["v2_42"]
+v2_46 = ["v2_44"]
+v2_48 = ["v2_46"]
+v2_50 = ["v2_48"]
+v2_52 = ["v2_50"]

@@ -196,6 +196,16 @@ impl WebsiteDataManagerBuilder {
     }
   }
 
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn origin_storage_ratio(self, origin_storage_ratio: f64) -> Self {
+    Self {
+      builder: self
+        .builder
+        .property("origin-storage-ratio", origin_storage_ratio),
+    }
+  }
+
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
   #[cfg_attr(feature = "v2_40", deprecated = "Since 2.40")]
@@ -208,6 +218,16 @@ impl WebsiteDataManagerBuilder {
         "service-worker-registrations-directory",
         service_worker_registrations_directory.into(),
       ),
+    }
+  }
+
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn total_storage_ratio(self, total_storage_ratio: f64) -> Self {
+    Self {
+      builder: self
+        .builder
+        .property("total-storage-ratio", total_storage_ratio),
     }
   }
 

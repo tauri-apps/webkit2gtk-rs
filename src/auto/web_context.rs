@@ -165,6 +165,7 @@ impl WebContextBuilder {
 
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
+  #[cfg_attr(feature = "v2_46", deprecated = "Since 2.46")]
   pub fn use_system_appearance_for_scrollbars(
     self,
     use_system_appearance_for_scrollbars: bool,
@@ -444,8 +445,10 @@ pub trait WebContextExt: IsA<WebContext> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_46", deprecated = "Since 2.46")]
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_web_context_get_use_system_appearance_for_scrollbars")]
   #[doc(alias = "get_use_system_appearance_for_scrollbars")]
   #[doc(alias = "use-system-appearance-for-scrollbars")]
@@ -701,8 +704,10 @@ pub trait WebContextExt: IsA<WebContext> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_46", deprecated = "Since 2.46")]
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
+  #[allow(deprecated)]
   #[doc(alias = "webkit_web_context_set_use_system_appearance_for_scrollbars")]
   #[doc(alias = "use-system-appearance-for-scrollbars")]
   fn set_use_system_appearance_for_scrollbars(&self, enabled: bool) {
@@ -930,6 +935,7 @@ pub trait WebContextExt: IsA<WebContext> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_46", deprecated = "Since 2.46")]
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
   #[doc(alias = "use-system-appearance-for-scrollbars")]

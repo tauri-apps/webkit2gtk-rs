@@ -11,7 +11,7 @@ See the [requirements page](http://gtk-rs.org/docs/requirements.html).
 
 ```toml
 [dependencies]
-webkit2gtk = "0.18.0"
+webkit2gtk = "3"
 ```
 
 ## Simple Example Browser

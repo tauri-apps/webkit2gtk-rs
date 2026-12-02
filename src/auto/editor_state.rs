@@ -3,6 +3,9 @@
 // DO NOT EDIT
 
 use crate::ffi;
+#[cfg(feature = "v2_44")]
+#[cfg_attr(docsrs, doc(cfg(feature = "v2_44")))]
+use glib::object::ObjectType as _;
 use glib::{
   prelude::*,
   signal::{connect_raw, SignalHandlerId},
@@ -83,6 +86,32 @@ pub trait EditorStateExt: IsA<EditorState> + 'static {
       from_glib(ffi::webkit_editor_state_is_undo_available(
         self.as_ref().to_glib_none().0,
       ))
+    }
+  }
+
+  #[cfg(feature = "v2_44")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_44")))]
+  #[doc(alias = "changed")]
+  fn connect_changed<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+    unsafe extern "C" fn changed_trampoline<P: IsA<EditorState>, F: Fn(&P) + 'static>(
+      this: *mut ffi::WebKitEditorState,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(EditorState::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"changed".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          changed_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
     }
   }
 

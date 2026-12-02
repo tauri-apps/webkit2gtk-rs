@@ -136,6 +136,32 @@ pub trait AutomationSessionExt: IsA<AutomationSession> + 'static {
       )
     }
   }
+
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  #[doc(alias = "will-close")]
+  fn connect_will_close<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+    unsafe extern "C" fn will_close_trampoline<P: IsA<AutomationSession>, F: Fn(&P) + 'static>(
+      this: *mut ffi::WebKitAutomationSession,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(AutomationSession::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"will-close".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          will_close_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
+    }
+  }
 }
 
 impl<O: IsA<AutomationSession>> AutomationSessionExt for O {}

@@ -369,6 +369,7 @@ pub use self::enums::HardwareAccelerationPolicy;
 #[cfg(feature = "v2_28")]
 #[cfg_attr(docsrs, doc(cfg(feature = "v2_28")))]
 pub use self::enums::InputPurpose;
+#[allow(deprecated)]
 pub use self::enums::InsecureContentEvent;
 pub use self::enums::JavascriptError;
 pub use self::enums::LoadEvent;
