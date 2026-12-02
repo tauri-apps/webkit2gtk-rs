@@ -100,6 +100,27 @@ pub trait ContextMenuExt: IsA<ContextMenu> + 'static {
     unsafe { ffi::webkit_context_menu_get_n_items(self.as_ref().to_glib_none().0) }
   }
 
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "webkit_context_menu_get_position")]
+  #[doc(alias = "get_position")]
+  fn position(&self) -> Option<(i32, i32)> {
+    unsafe {
+      let mut x = std::mem::MaybeUninit::uninit();
+      let mut y = std::mem::MaybeUninit::uninit();
+      let ret = from_glib(ffi::webkit_context_menu_get_position(
+        self.as_ref().to_glib_none().0,
+        x.as_mut_ptr(),
+        y.as_mut_ptr(),
+      ));
+      if ret {
+        Some((x.assume_init(), y.assume_init()))
+      } else {
+        None
+      }
+    }
+  }
+
   #[cfg(feature = "v2_8")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_8")))]
   #[doc(alias = "webkit_context_menu_get_user_data")]

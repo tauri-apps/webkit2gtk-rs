@@ -109,6 +109,18 @@ pub trait ContextMenuItemExt: IsA<ContextMenuItem> + 'static {
     }
   }
 
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "webkit_context_menu_item_get_gaction_target")]
+  #[doc(alias = "get_gaction_target")]
+  fn gaction_target(&self) -> Option<glib::Variant> {
+    unsafe {
+      from_glib_none(ffi::webkit_context_menu_item_get_gaction_target(
+        self.as_ref().to_glib_none().0,
+      ))
+    }
+  }
+
   #[doc(alias = "webkit_context_menu_item_get_stock_action")]
   #[doc(alias = "get_stock_action")]
   fn stock_action(&self) -> ContextMenuAction {
@@ -124,6 +136,18 @@ pub trait ContextMenuItemExt: IsA<ContextMenuItem> + 'static {
   fn submenu(&self) -> Option<ContextMenu> {
     unsafe {
       from_glib_none(ffi::webkit_context_menu_item_get_submenu(
+        self.as_ref().to_glib_none().0,
+      ))
+    }
+  }
+
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "webkit_context_menu_item_get_title")]
+  #[doc(alias = "get_title")]
+  fn title(&self) -> Option<glib::GString> {
+    unsafe {
+      from_glib_none(ffi::webkit_context_menu_item_get_title(
         self.as_ref().to_glib_none().0,
       ))
     }

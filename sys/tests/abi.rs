@@ -282,6 +282,20 @@ const RUST_LAYOUTS: &[(&str, Layout)] = &[
     },
   ),
   (
+    "WebKitClipboardPermissionRequest",
+    Layout {
+      size: size_of::<WebKitClipboardPermissionRequest>(),
+      alignment: align_of::<WebKitClipboardPermissionRequest>(),
+    },
+  ),
+  (
+    "WebKitClipboardPermissionRequestClass",
+    Layout {
+      size: size_of::<WebKitClipboardPermissionRequestClass>(),
+      alignment: align_of::<WebKitClipboardPermissionRequestClass>(),
+    },
+  ),
+  (
     "WebKitColorChooserRequest",
     Layout {
       size: size_of::<WebKitColorChooserRequest>(),
@@ -440,6 +454,13 @@ const RUST_LAYOUTS: &[(&str, Layout)] = &[
     Layout {
       size: size_of::<WebKitFaviconDatabaseError>(),
       alignment: align_of::<WebKitFaviconDatabaseError>(),
+    },
+  ),
+  (
+    "WebKitFeatureStatus",
+    Layout {
+      size: size_of::<WebKitFeatureStatus>(),
+      alignment: align_of::<WebKitFeatureStatus>(),
     },
   ),
   (
@@ -1080,6 +1101,13 @@ const RUST_LAYOUTS: &[(&str, Layout)] = &[
     },
   ),
   (
+    "WebKitWebExtensionMatchPatternError",
+    Layout {
+      size: size_of::<WebKitWebExtensionMatchPatternError>(),
+      alignment: align_of::<WebKitWebExtensionMatchPatternError>(),
+    },
+  ),
+  (
     "WebKitWebExtensionMode",
     Layout {
       size: size_of::<WebKitWebExtensionMode>(),
@@ -1210,6 +1238,34 @@ const RUST_LAYOUTS: &[(&str, Layout)] = &[
     Layout {
       size: size_of::<WebKitWindowPropertiesClass>(),
       alignment: align_of::<WebKitWindowPropertiesClass>(),
+    },
+  ),
+  (
+    "WebKitXRPermissionRequest",
+    Layout {
+      size: size_of::<WebKitXRPermissionRequest>(),
+      alignment: align_of::<WebKitXRPermissionRequest>(),
+    },
+  ),
+  (
+    "WebKitXRPermissionRequestClass",
+    Layout {
+      size: size_of::<WebKitXRPermissionRequestClass>(),
+      alignment: align_of::<WebKitXRPermissionRequestClass>(),
+    },
+  ),
+  (
+    "WebKitXRSessionFeatures",
+    Layout {
+      size: size_of::<WebKitXRSessionFeatures>(),
+      alignment: align_of::<WebKitXRSessionFeatures>(),
+    },
+  ),
+  (
+    "WebKitXRSessionMode",
+    Layout {
+      size: size_of::<WebKitXRSessionMode>(),
+      alignment: align_of::<WebKitXRSessionMode>(),
     },
   ),
 ];
@@ -1380,6 +1436,14 @@ const RUST_CONSTANTS: &[(&str, &str)] = &[
   ),
   ("(gint) WEBKIT_FAVICON_DATABASE_ERROR_FAVICON_UNKNOWN", "2"),
   ("(gint) WEBKIT_FAVICON_DATABASE_ERROR_NOT_INITIALIZED", "0"),
+  ("(gint) WEBKIT_FEATURE_STATUS_DEVELOPER", "3"),
+  ("(gint) WEBKIT_FEATURE_STATUS_EMBEDDER", "0"),
+  ("(gint) WEBKIT_FEATURE_STATUS_INTERNAL", "2"),
+  ("(gint) WEBKIT_FEATURE_STATUS_MATURE", "7"),
+  ("(gint) WEBKIT_FEATURE_STATUS_PREVIEW", "5"),
+  ("(gint) WEBKIT_FEATURE_STATUS_STABLE", "6"),
+  ("(gint) WEBKIT_FEATURE_STATUS_TESTABLE", "4"),
+  ("(gint) WEBKIT_FEATURE_STATUS_UNSTABLE", "1"),
   ("(guint) WEBKIT_FIND_OPTIONS_AT_WORD_STARTS", "2"),
   ("(guint) WEBKIT_FIND_OPTIONS_BACKWARDS", "8"),
   ("(guint) WEBKIT_FIND_OPTIONS_CASE_INSENSITIVE", "1"),
@@ -1426,8 +1490,8 @@ const RUST_CONSTANTS: &[(&str, &str)] = &[
   ("(gint) WEBKIT_MEDIA_CAPTURE_STATE_ACTIVE", "1"),
   ("(gint) WEBKIT_MEDIA_CAPTURE_STATE_MUTED", "2"),
   ("(gint) WEBKIT_MEDIA_CAPTURE_STATE_NONE", "0"),
-  ("WEBKIT_MICRO_VERSION", "2"),
-  ("WEBKIT_MINOR_VERSION", "40"),
+  ("WEBKIT_MICRO_VERSION", "6"),
+  ("WEBKIT_MINOR_VERSION", "52"),
   ("(gint) WEBKIT_NAVIGATION_TYPE_BACK_FORWARD", "2"),
   ("(gint) WEBKIT_NAVIGATION_TYPE_FORM_RESUBMITTED", "4"),
   ("(gint) WEBKIT_NAVIGATION_TYPE_FORM_SUBMITTED", "1"),
@@ -1524,10 +1588,37 @@ const RUST_CONSTANTS: &[(&str, &str)] = &[
   ),
   ("(guint) WEBKIT_WEBSITE_DATA_SESSION_STORAGE", "8"),
   ("(guint) WEBKIT_WEBSITE_DATA_WEBSQL_DATABASES", "32"),
+  (
+    "(gint) WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_INVALID_HOST",
+    "809",
+  ),
+  (
+    "(gint) WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_INVALID_PATH",
+    "810",
+  ),
+  (
+    "(gint) WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_INVALID_SCHEME",
+    "808",
+  ),
+  (
+    "(gint) WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_UNKNOWN",
+    "899",
+  ),
   ("(gint) WEBKIT_WEB_EXTENSION_MODE_MANIFESTV2", "1"),
   ("(gint) WEBKIT_WEB_EXTENSION_MODE_MANIFESTV3", "2"),
   ("(gint) WEBKIT_WEB_EXTENSION_MODE_NONE", "0"),
   ("(gint) WEBKIT_WEB_PROCESS_CRASHED", "0"),
   ("(gint) WEBKIT_WEB_PROCESS_EXCEEDED_MEMORY_LIMIT", "1"),
   ("(gint) WEBKIT_WEB_PROCESS_TERMINATED_BY_API", "2"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_BOUNDED_FLOOR", "8"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_HAND_TRACKING", "32"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_HIT_TEST", "64"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_LAYERS", "128"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_LOCAL", "2"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_LOCAL_FLOOR", "4"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_UNBOUNDED", "16"),
+  ("(guint) WEBKIT_XR_SESSION_FEATURES_VIEWER", "1"),
+  ("(gint) WEBKIT_XR_SESSION_MODE_IMMERSIVE_AR", "2"),
+  ("(gint) WEBKIT_XR_SESSION_MODE_IMMERSIVE_VR", "1"),
+  ("(gint) WEBKIT_XR_SESSION_MODE_INLINE", "0"),
 ];

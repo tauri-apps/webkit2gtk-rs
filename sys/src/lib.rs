@@ -137,6 +137,16 @@ pub const WEBKIT_FAVICON_DATABASE_ERROR_NOT_INITIALIZED: WebKitFaviconDatabaseEr
 pub const WEBKIT_FAVICON_DATABASE_ERROR_FAVICON_NOT_FOUND: WebKitFaviconDatabaseError = 1;
 pub const WEBKIT_FAVICON_DATABASE_ERROR_FAVICON_UNKNOWN: WebKitFaviconDatabaseError = 2;
 
+pub type WebKitFeatureStatus = c_int;
+pub const WEBKIT_FEATURE_STATUS_EMBEDDER: WebKitFeatureStatus = 0;
+pub const WEBKIT_FEATURE_STATUS_UNSTABLE: WebKitFeatureStatus = 1;
+pub const WEBKIT_FEATURE_STATUS_INTERNAL: WebKitFeatureStatus = 2;
+pub const WEBKIT_FEATURE_STATUS_DEVELOPER: WebKitFeatureStatus = 3;
+pub const WEBKIT_FEATURE_STATUS_TESTABLE: WebKitFeatureStatus = 4;
+pub const WEBKIT_FEATURE_STATUS_PREVIEW: WebKitFeatureStatus = 5;
+pub const WEBKIT_FEATURE_STATUS_STABLE: WebKitFeatureStatus = 6;
+pub const WEBKIT_FEATURE_STATUS_MATURE: WebKitFeatureStatus = 7;
+
 pub type WebKitHardwareAccelerationPolicy = c_int;
 pub const WEBKIT_HARDWARE_ACCELERATION_POLICY_ON_DEMAND: WebKitHardwareAccelerationPolicy = 0;
 pub const WEBKIT_HARDWARE_ACCELERATION_POLICY_ALWAYS: WebKitHardwareAccelerationPolicy = 1;
@@ -268,6 +278,16 @@ pub type WebKitUserStyleLevel = c_int;
 pub const WEBKIT_USER_STYLE_LEVEL_USER: WebKitUserStyleLevel = 0;
 pub const WEBKIT_USER_STYLE_LEVEL_AUTHOR: WebKitUserStyleLevel = 1;
 
+pub type WebKitWebExtensionMatchPatternError = c_int;
+pub const WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_UNKNOWN: WebKitWebExtensionMatchPatternError =
+  899;
+pub const WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_INVALID_SCHEME:
+  WebKitWebExtensionMatchPatternError = 808;
+pub const WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_INVALID_HOST:
+  WebKitWebExtensionMatchPatternError = 809;
+pub const WEBKIT_WEB_EXTENSION_MATCH_PATTERN_ERROR_INVALID_PATH:
+  WebKitWebExtensionMatchPatternError = 810;
+
 pub type WebKitWebExtensionMode = c_int;
 pub const WEBKIT_WEB_EXTENSION_MODE_NONE: WebKitWebExtensionMode = 0;
 pub const WEBKIT_WEB_EXTENSION_MODE_MANIFESTV2: WebKitWebExtensionMode = 1;
@@ -277,6 +297,11 @@ pub type WebKitWebProcessTerminationReason = c_int;
 pub const WEBKIT_WEB_PROCESS_CRASHED: WebKitWebProcessTerminationReason = 0;
 pub const WEBKIT_WEB_PROCESS_EXCEEDED_MEMORY_LIMIT: WebKitWebProcessTerminationReason = 1;
 pub const WEBKIT_WEB_PROCESS_TERMINATED_BY_API: WebKitWebProcessTerminationReason = 2;
+
+pub type WebKitXRSessionMode = c_int;
+pub const WEBKIT_XR_SESSION_MODE_INLINE: WebKitXRSessionMode = 0;
+pub const WEBKIT_XR_SESSION_MODE_IMMERSIVE_VR: WebKitXRSessionMode = 1;
+pub const WEBKIT_XR_SESSION_MODE_IMMERSIVE_AR: WebKitXRSessionMode = 2;
 
 // Constants
 pub const WEBKIT_EDITING_COMMAND_COPY: &[u8] = b"Copy\0";
@@ -289,8 +314,8 @@ pub const WEBKIT_EDITING_COMMAND_REDO: &[u8] = b"Redo\0";
 pub const WEBKIT_EDITING_COMMAND_SELECT_ALL: &[u8] = b"SelectAll\0";
 pub const WEBKIT_EDITING_COMMAND_UNDO: &[u8] = b"Undo\0";
 pub const WEBKIT_MAJOR_VERSION: c_int = 2;
-pub const WEBKIT_MICRO_VERSION: c_int = 2;
-pub const WEBKIT_MINOR_VERSION: c_int = 40;
+pub const WEBKIT_MICRO_VERSION: c_int = 6;
+pub const WEBKIT_MINOR_VERSION: c_int = 52;
 
 // Flags
 pub type WebKitEditorTypingAttributes = c_uint;
@@ -347,6 +372,16 @@ pub const WEBKIT_WEBSITE_DATA_ITP: WebKitWebsiteDataTypes = 2048;
 pub const WEBKIT_WEBSITE_DATA_SERVICE_WORKER_REGISTRATIONS: WebKitWebsiteDataTypes = 4096;
 pub const WEBKIT_WEBSITE_DATA_DOM_CACHE: WebKitWebsiteDataTypes = 8192;
 pub const WEBKIT_WEBSITE_DATA_ALL: WebKitWebsiteDataTypes = 16383;
+
+pub type WebKitXRSessionFeatures = c_uint;
+pub const WEBKIT_XR_SESSION_FEATURES_VIEWER: WebKitXRSessionFeatures = 1;
+pub const WEBKIT_XR_SESSION_FEATURES_LOCAL: WebKitXRSessionFeatures = 2;
+pub const WEBKIT_XR_SESSION_FEATURES_LOCAL_FLOOR: WebKitXRSessionFeatures = 4;
+pub const WEBKIT_XR_SESSION_FEATURES_BOUNDED_FLOOR: WebKitXRSessionFeatures = 8;
+pub const WEBKIT_XR_SESSION_FEATURES_UNBOUNDED: WebKitXRSessionFeatures = 16;
+pub const WEBKIT_XR_SESSION_FEATURES_HAND_TRACKING: WebKitXRSessionFeatures = 32;
+pub const WEBKIT_XR_SESSION_FEATURES_HIT_TEST: WebKitXRSessionFeatures = 64;
+pub const WEBKIT_XR_SESSION_FEATURES_LAYERS: WebKitXRSessionFeatures = 128;
 
 // Callbacks
 pub type WebKitURISchemeRequestCallback =
@@ -490,6 +525,29 @@ pub struct _WebKitBackForwardListPrivate {
 }
 
 pub type WebKitBackForwardListPrivate = _WebKitBackForwardListPrivate;
+
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct WebKitClipboardPermissionRequestClass {
+  pub parent_class: gobject::GObjectClass,
+}
+
+impl ::std::fmt::Debug for WebKitClipboardPermissionRequestClass {
+  fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
+    f.debug_struct(&format!("WebKitClipboardPermissionRequestClass @ {self:p}"))
+      .field("parent_class", &self.parent_class)
+      .finish()
+  }
+}
+
+#[repr(C)]
+#[allow(dead_code)]
+pub struct _WebKitClipboardPermissionRequestPrivate {
+  _data: [u8; 0],
+  _marker: core::marker::PhantomData<(*mut u8, core::marker::PhantomPinned)>,
+}
+
+pub type WebKitClipboardPermissionRequestPrivate = _WebKitClipboardPermissionRequestPrivate;
 
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -749,6 +807,34 @@ pub struct _WebKitFaviconDatabasePrivate {
 }
 
 pub type WebKitFaviconDatabasePrivate = _WebKitFaviconDatabasePrivate;
+
+#[repr(C)]
+#[allow(dead_code)]
+pub struct WebKitFeature {
+  _data: [u8; 0],
+  _marker: core::marker::PhantomData<(*mut u8, core::marker::PhantomPinned)>,
+}
+
+impl ::std::fmt::Debug for WebKitFeature {
+  fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
+    f.debug_struct(&format!("WebKitFeature @ {self:p}"))
+      .finish()
+  }
+}
+
+#[repr(C)]
+#[allow(dead_code)]
+pub struct WebKitFeatureList {
+  _data: [u8; 0],
+  _marker: core::marker::PhantomData<(*mut u8, core::marker::PhantomPinned)>,
+}
+
+impl ::std::fmt::Debug for WebKitFeatureList {
+  fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
+    f.debug_struct(&format!("WebKitFeatureList @ {self:p}"))
+      .finish()
+  }
+}
 
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2394,6 +2480,29 @@ pub struct _WebKitWindowPropertiesPrivate {
 
 pub type WebKitWindowPropertiesPrivate = _WebKitWindowPropertiesPrivate;
 
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct WebKitXRPermissionRequestClass {
+  pub parent_class: gobject::GObjectClass,
+}
+
+impl ::std::fmt::Debug for WebKitXRPermissionRequestClass {
+  fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
+    f.debug_struct(&format!("WebKitXRPermissionRequestClass @ {self:p}"))
+      .field("parent_class", &self.parent_class)
+      .finish()
+  }
+}
+
+#[repr(C)]
+#[allow(dead_code)]
+pub struct _WebKitXRPermissionRequestPrivate {
+  _data: [u8; 0],
+  _marker: core::marker::PhantomData<(*mut u8, core::marker::PhantomPinned)>,
+}
+
+pub type WebKitXRPermissionRequestPrivate = _WebKitXRPermissionRequestPrivate;
+
 // Classes
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -2453,6 +2562,22 @@ pub struct WebKitBackForwardListItem {
 impl ::std::fmt::Debug for WebKitBackForwardListItem {
   fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
     f.debug_struct(&format!("WebKitBackForwardListItem @ {self:p}"))
+      .field("parent", &self.parent)
+      .field("priv_", &self.priv_)
+      .finish()
+  }
+}
+
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct WebKitClipboardPermissionRequest {
+  pub parent: gobject::GObject,
+  pub priv_: *mut WebKitClipboardPermissionRequestPrivate,
+}
+
+impl ::std::fmt::Debug for WebKitClipboardPermissionRequest {
+  fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
+    f.debug_struct(&format!("WebKitClipboardPermissionRequest @ {self:p}"))
       .field("parent", &self.parent)
       .field("priv_", &self.priv_)
       .finish()
@@ -3196,6 +3321,22 @@ impl ::std::fmt::Debug for WebKitWindowProperties {
   }
 }
 
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct WebKitXRPermissionRequest {
+  pub parent: gobject::GObject,
+  pub priv_: *mut WebKitXRPermissionRequestPrivate,
+}
+
+impl ::std::fmt::Debug for WebKitXRPermissionRequest {
+  fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
+    f.debug_struct(&format!("WebKitXRPermissionRequest @ {self:p}"))
+      .field("parent", &self.parent)
+      .field("priv_", &self.priv_)
+      .finish()
+  }
+}
+
 // Interfaces
 #[repr(C)]
 #[allow(dead_code)]
@@ -3267,6 +3408,13 @@ unsafe extern "C" {
   //=========================================================================
   pub fn webkit_favicon_database_error_get_type() -> GType;
   pub fn webkit_favicon_database_error_quark() -> glib::GQuark;
+
+  //=========================================================================
+  // WebKitFeatureStatus
+  //=========================================================================
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_status_get_type() -> GType;
 
   //=========================================================================
   // WebKitHardwareAccelerationPolicy
@@ -3431,6 +3579,16 @@ unsafe extern "C" {
   pub fn webkit_user_style_level_get_type() -> GType;
 
   //=========================================================================
+  // WebKitWebExtensionMatchPatternError
+  //=========================================================================
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_web_extension_match_pattern_error_get_type() -> GType;
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  pub fn webkit_web_extension_match_pattern_error_quark() -> glib::GQuark;
+
+  //=========================================================================
   // WebKitWebExtensionMode
   //=========================================================================
   #[cfg(feature = "v2_38")]
@@ -3443,6 +3601,13 @@ unsafe extern "C" {
   #[cfg(feature = "v2_20")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_20")))]
   pub fn webkit_web_process_termination_reason_get_type() -> GType;
+
+  //=========================================================================
+  // WebKitXRSessionMode
+  //=========================================================================
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_session_mode_get_type() -> GType;
 
   //=========================================================================
   // WebKitEditorTypingAttributes
@@ -3479,6 +3644,13 @@ unsafe extern "C" {
   #[cfg(feature = "v2_16")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_16")))]
   pub fn webkit_website_data_types_get_type() -> GType;
+
+  //=========================================================================
+  // WebKitXRSessionFeatures
+  //=========================================================================
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_session_features_get_type() -> GType;
 
   //=========================================================================
   // WebKitApplicationInfo
@@ -3552,6 +3724,59 @@ unsafe extern "C" {
   ) -> WebKitCredentialPersistence;
   pub fn webkit_credential_get_username(credential: *mut WebKitCredential) -> *const c_char;
   pub fn webkit_credential_has_password(credential: *mut WebKitCredential) -> gboolean;
+
+  //=========================================================================
+  // WebKitFeature
+  //=========================================================================
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_type() -> GType;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_category(feature: *mut WebKitFeature) -> *const c_char;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_default_value(feature: *mut WebKitFeature) -> gboolean;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_details(feature: *mut WebKitFeature) -> *const c_char;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_identifier(feature: *mut WebKitFeature) -> *const c_char;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_name(feature: *mut WebKitFeature) -> *const c_char;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_get_status(feature: *mut WebKitFeature) -> WebKitFeatureStatus;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_ref(feature: *mut WebKitFeature) -> *mut WebKitFeature;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_unref(feature: *mut WebKitFeature);
+
+  //=========================================================================
+  // WebKitFeatureList
+  //=========================================================================
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_list_get_type() -> GType;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_list_get(
+    feature_list: *mut WebKitFeatureList,
+    index: size_t,
+  ) -> *mut WebKitFeature;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_list_get_length(feature_list: *mut WebKitFeatureList) -> size_t;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_list_ref(feature_list: *mut WebKitFeatureList) -> *mut WebKitFeatureList;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_feature_list_unref(feature_list: *mut WebKitFeatureList);
 
   //=========================================================================
   // WebKitGeolocationPosition
@@ -4274,6 +4499,13 @@ unsafe extern "C" {
   ) -> *const c_char;
 
   //=========================================================================
+  // WebKitClipboardPermissionRequest
+  //=========================================================================
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_clipboard_permission_request_get_type() -> GType;
+
+  //=========================================================================
   // WebKitColorChooserRequest
   //=========================================================================
   pub fn webkit_color_chooser_request_get_type() -> GType;
@@ -4319,6 +4551,13 @@ unsafe extern "C" {
   ) -> *mut WebKitContextMenuItem;
   pub fn webkit_context_menu_get_items(menu: *mut WebKitContextMenu) -> *mut glib::GList;
   pub fn webkit_context_menu_get_n_items(menu: *mut WebKitContextMenu) -> c_uint;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_context_menu_get_position(
+    menu: *mut WebKitContextMenu,
+    x: *mut c_int,
+    y: *mut c_int,
+  ) -> gboolean;
   #[cfg(feature = "v2_8")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_8")))]
   pub fn webkit_context_menu_get_user_data(menu: *mut WebKitContextMenu) -> *mut glib::GVariant;
@@ -4378,12 +4617,20 @@ unsafe extern "C" {
   pub fn webkit_context_menu_item_get_gaction(
     item: *mut WebKitContextMenuItem,
   ) -> *mut gio::GAction;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_context_menu_item_get_gaction_target(
+    item: *mut WebKitContextMenuItem,
+  ) -> *mut glib::GVariant;
   pub fn webkit_context_menu_item_get_stock_action(
     item: *mut WebKitContextMenuItem,
   ) -> WebKitContextMenuAction;
   pub fn webkit_context_menu_item_get_submenu(
     item: *mut WebKitContextMenuItem,
   ) -> *mut WebKitContextMenu;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_context_menu_item_get_title(item: *mut WebKitContextMenuItem) -> *const c_char;
   pub fn webkit_context_menu_item_is_separator(item: *mut WebKitContextMenuItem) -> gboolean;
   pub fn webkit_context_menu_item_set_submenu(
     item: *mut WebKitContextMenuItem,
@@ -4442,6 +4689,21 @@ unsafe extern "C" {
     result: *mut gio::GAsyncResult,
     error: *mut *mut glib::GError,
   ) -> WebKitCookieAcceptPolicy;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_cookie_manager_get_all_cookies(
+    cookie_manager: *mut WebKitCookieManager,
+    cancellable: *mut gio::GCancellable,
+    callback: gio::GAsyncReadyCallback,
+    user_data: gpointer,
+  );
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_cookie_manager_get_all_cookies_finish(
+    cookie_manager: *mut WebKitCookieManager,
+    result: *mut gio::GAsyncResult,
+    error: *mut *mut glib::GError,
+  ) -> *mut glib::GList;
   #[cfg(feature = "v2_20")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_20")))]
   pub fn webkit_cookie_manager_get_cookies(
@@ -4469,6 +4731,22 @@ unsafe extern "C" {
     result: *mut gio::GAsyncResult,
     error: *mut *mut glib::GError,
   ) -> *mut *mut c_char;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_cookie_manager_replace_cookies(
+    cookie_manager: *mut WebKitCookieManager,
+    cookies: *mut glib::GList,
+    cancellable: *mut gio::GCancellable,
+    callback: gio::GAsyncReadyCallback,
+    user_data: gpointer,
+  );
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_cookie_manager_replace_cookies_finish(
+    cookie_manager: *mut WebKitCookieManager,
+    result: *mut gio::GAsyncResult,
+    error: *mut *mut glib::GError,
+  ) -> gboolean;
   pub fn webkit_cookie_manager_set_accept_policy(
     cookie_manager: *mut WebKitCookieManager,
     policy: WebKitCookieAcceptPolicy,
@@ -5034,6 +5312,23 @@ unsafe extern "C" {
   #[cfg(feature = "v2_20")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_20")))]
   pub fn webkit_settings_font_size_to_points(pixels: u32) -> u32;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_settings_get_all_features() -> *mut WebKitFeatureList;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_settings_get_development_features() -> *mut WebKitFeatureList;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_settings_get_experimental_features() -> *mut WebKitFeatureList;
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  pub fn webkit_settings_apply_from_key_file(
+    settings: *mut WebKitSettings,
+    key_file: *mut glib::GKeyFile,
+    group_name: *const c_char,
+    error: *mut *mut glib::GError,
+  ) -> gboolean;
   #[cfg(feature = "v2_10")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_10")))]
   pub fn webkit_settings_get_allow_file_access_from_file_urls(
@@ -5061,6 +5356,11 @@ unsafe extern "C" {
   pub fn webkit_settings_get_disable_web_security(settings: *mut WebKitSettings) -> gboolean;
   pub fn webkit_settings_get_draw_compositing_indicators(settings: *mut WebKitSettings)
     -> gboolean;
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  pub fn webkit_settings_get_enable_2d_canvas_acceleration(
+    settings: *mut WebKitSettings,
+  ) -> gboolean;
   pub fn webkit_settings_get_enable_accelerated_2d_canvas(
     settings: *mut WebKitSettings,
   ) -> gboolean;
@@ -5120,6 +5420,12 @@ unsafe extern "C" {
   ) -> gboolean;
   pub fn webkit_settings_get_enable_xss_auditor(settings: *mut WebKitSettings) -> gboolean;
   pub fn webkit_settings_get_fantasy_font_family(settings: *mut WebKitSettings) -> *const c_char;
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_settings_get_feature_enabled(
+    settings: *mut WebKitSettings,
+    feature: *mut WebKitFeature,
+  ) -> gboolean;
   #[cfg(feature = "v2_16")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_16")))]
   pub fn webkit_settings_get_hardware_acceleration_policy(
@@ -5134,6 +5440,7 @@ unsafe extern "C" {
   pub fn webkit_settings_get_load_icons_ignoring_image_load_setting(
     settings: *mut WebKitSettings,
   ) -> gboolean;
+  pub fn webkit_settings_get_math_font_family(settings: *mut WebKitSettings) -> *const c_char;
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
   pub fn webkit_settings_get_media_content_types_requiring_hardware_support(
@@ -5154,6 +5461,10 @@ unsafe extern "C" {
     -> *const c_char;
   pub fn webkit_settings_get_serif_font_family(settings: *mut WebKitSettings) -> *const c_char;
   pub fn webkit_settings_get_user_agent(settings: *mut WebKitSettings) -> *const c_char;
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  pub fn webkit_settings_get_webrtc_udp_ports_range(settings: *mut WebKitSettings)
+    -> *const c_char;
   pub fn webkit_settings_get_zoom_text_only(settings: *mut WebKitSettings) -> gboolean;
   #[cfg(feature = "v2_10")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_10")))]
@@ -5199,6 +5510,12 @@ unsafe extern "C" {
     disabled: gboolean,
   );
   pub fn webkit_settings_set_draw_compositing_indicators(
+    settings: *mut WebKitSettings,
+    enabled: gboolean,
+  );
+  #[cfg(feature = "v2_46")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_46")))]
+  pub fn webkit_settings_set_enable_2d_canvas_acceleration(
     settings: *mut WebKitSettings,
     enabled: gboolean,
   );
@@ -5311,6 +5628,13 @@ unsafe extern "C" {
     settings: *mut WebKitSettings,
     fantasy_font_family: *const c_char,
   );
+  #[cfg(feature = "v2_42")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_42")))]
+  pub fn webkit_settings_set_feature_enabled(
+    settings: *mut WebKitSettings,
+    feature: *mut WebKitFeature,
+    enabled: gboolean,
+  );
   #[cfg(feature = "v2_16")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_16")))]
   pub fn webkit_settings_set_hardware_acceleration_policy(
@@ -5328,6 +5652,10 @@ unsafe extern "C" {
   pub fn webkit_settings_set_load_icons_ignoring_image_load_setting(
     settings: *mut WebKitSettings,
     enabled: gboolean,
+  );
+  pub fn webkit_settings_set_math_font_family(
+    settings: *mut WebKitSettings,
+    math_font_family: *const c_char,
   );
   #[cfg(feature = "v2_30")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_30")))]
@@ -5369,6 +5697,12 @@ unsafe extern "C" {
     settings: *mut WebKitSettings,
     application_name: *const c_char,
     application_version: *const c_char,
+  );
+  #[cfg(feature = "v2_48")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_48")))]
+  pub fn webkit_settings_set_webrtc_udp_ports_range(
+    settings: *mut WebKitSettings,
+    udp_port_range: *const c_char,
   );
   pub fn webkit_settings_set_zoom_text_only(
     settings: *mut WebKitSettings,
@@ -6115,6 +6449,12 @@ unsafe extern "C" {
     result: *mut gio::GAsyncResult,
     error: *mut *mut glib::GError,
   ) -> *mut cairo::cairo_surface_t;
+  #[cfg(feature = "v2_50")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_50")))]
+  pub fn webkit_web_view_get_theme_color(
+    web_view: *mut WebKitWebView,
+    rgba: *mut gdk::GdkRGBA,
+  ) -> gboolean;
   pub fn webkit_web_view_get_title(web_view: *mut WebKitWebView) -> *const c_char;
   pub fn webkit_web_view_get_tls_info(
     web_view: *mut WebKitWebView,
@@ -6161,10 +6501,16 @@ unsafe extern "C" {
   #[cfg(feature = "v2_16")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_16")))]
   pub fn webkit_web_view_is_ephemeral(web_view: *mut WebKitWebView) -> gboolean;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_web_view_is_immersive_mode_enabled(web_view: *mut WebKitWebView) -> gboolean;
   pub fn webkit_web_view_is_loading(web_view: *mut WebKitWebView) -> gboolean;
   #[cfg(feature = "v2_8")]
   #[cfg_attr(docsrs, doc(cfg(feature = "v2_8")))]
   pub fn webkit_web_view_is_playing_audio(web_view: *mut WebKitWebView) -> gboolean;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_web_view_leave_immersive_mode(web_view: *mut WebKitWebView);
   pub fn webkit_web_view_load_alternate_html(
     web_view: *mut WebKitWebView,
     content: *const c_char,
@@ -6605,6 +6951,54 @@ unsafe extern "C" {
   pub fn webkit_window_properties_get_toolbar_visible(
     window_properties: *mut WebKitWindowProperties,
   ) -> gboolean;
+
+  //=========================================================================
+  // WebKitXRPermissionRequest
+  //=========================================================================
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_type() -> GType;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_consent_optional_features(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> WebKitXRSessionFeatures;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_consent_required_features(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> WebKitXRSessionFeatures;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_granted_features(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> WebKitXRSessionFeatures;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_optional_features_requested(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> WebKitXRSessionFeatures;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_required_features_requested(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> WebKitXRSessionFeatures;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_security_origin(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> *mut WebKitSecurityOrigin;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_get_session_mode(
+    request: *mut WebKitXRPermissionRequest,
+  ) -> WebKitXRSessionMode;
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  pub fn webkit_xr_permission_request_set_granted_optional_features(
+    request: *mut WebKitXRPermissionRequest,
+    granted: WebKitXRSessionFeatures,
+  );
 
   //=========================================================================
   // WebKitPermissionRequest

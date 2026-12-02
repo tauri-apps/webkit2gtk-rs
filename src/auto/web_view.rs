@@ -1207,6 +1207,26 @@ pub trait WebViewExt: IsA<WebView> + 'static {
     }))
   }
 
+  #[cfg(feature = "v2_50")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_50")))]
+  #[doc(alias = "webkit_web_view_get_theme_color")]
+  #[doc(alias = "get_theme_color")]
+  #[doc(alias = "theme-color")]
+  fn theme_color(&self) -> Option<gdk::RGBA> {
+    unsafe {
+      let mut rgba = gdk::RGBA::uninitialized();
+      let ret = from_glib(ffi::webkit_web_view_get_theme_color(
+        self.as_ref().to_glib_none().0,
+        rgba.to_glib_none_mut().0,
+      ));
+      if ret {
+        Some(rgba)
+      } else {
+        None
+      }
+    }
+  }
+
   #[doc(alias = "webkit_web_view_get_title")]
   #[doc(alias = "get_title")]
   fn title(&self) -> Option<glib::GString> {
@@ -1363,6 +1383,18 @@ pub trait WebViewExt: IsA<WebView> + 'static {
     }
   }
 
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "webkit_web_view_is_immersive_mode_enabled")]
+  #[doc(alias = "is-immersive-mode-enabled")]
+  fn is_immersive_mode_enabled(&self) -> bool {
+    unsafe {
+      from_glib(ffi::webkit_web_view_is_immersive_mode_enabled(
+        self.as_ref().to_glib_none().0,
+      ))
+    }
+  }
+
   #[doc(alias = "webkit_web_view_is_loading")]
   #[doc(alias = "is-loading")]
   fn is_loading(&self) -> bool {
@@ -1382,6 +1414,15 @@ pub trait WebViewExt: IsA<WebView> + 'static {
       from_glib(ffi::webkit_web_view_is_playing_audio(
         self.as_ref().to_glib_none().0,
       ))
+    }
+  }
+
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "webkit_web_view_leave_immersive_mode")]
+  fn leave_immersive_mode(&self) {
+    unsafe {
+      ffi::webkit_web_view_leave_immersive_mode(self.as_ref().to_glib_none().0);
     }
   }
 
@@ -1487,7 +1528,7 @@ pub trait WebViewExt: IsA<WebView> + 'static {
   //#[cfg_attr(docsrs, doc(cfg(feature = "v2_38")))]
   //#[allow(deprecated)]
   //#[doc(alias = "webkit_web_view_run_async_javascript_function_in_world")]
-  //fn run_async_javascript_function_in_world<P: FnOnce(Result<(), glib::Error>) + 'static>(&self, body: &str, arguments: &glib::Variant, world_name: &str, cancellable: Option<&impl IsA<gio::Cancellable>>, callback: P) {
+  //fn run_async_javascript_function_in_world<P: FnOnce(Result<(), glib::Error>) + 'static>(&self, body: &str, arguments: &glib::Variant, world_name: Option<&str>, cancellable: Option<&impl IsA<gio::Cancellable>>, callback: P) {
   //    unsafe { TODO: call ffi:webkit_web_view_run_async_javascript_function_in_world() }
   //}
 
@@ -2296,6 +2337,7 @@ pub trait WebViewExt: IsA<WebView> + 'static {
     }
   }
 
+  #[cfg_attr(feature = "v2_46", deprecated = "Since 2.46")]
   #[doc(alias = "insecure-content-detected")]
   fn connect_insecure_content_detected<F: Fn(&Self, InsecureContentEvent) + 'static>(
     &self,
@@ -3134,6 +3176,39 @@ pub trait WebViewExt: IsA<WebView> + 'static {
     }
   }
 
+  #[cfg(feature = "v2_52")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_52")))]
+  #[doc(alias = "is-immersive-mode-enabled")]
+  fn connect_is_immersive_mode_enabled_notify<F: Fn(&Self) + 'static>(
+    &self,
+    f: F,
+  ) -> SignalHandlerId {
+    unsafe extern "C" fn notify_is_immersive_mode_enabled_trampoline<
+      P: IsA<WebView>,
+      F: Fn(&P) + 'static,
+    >(
+      this: *mut ffi::WebKitWebView,
+      _param_spec: glib::ffi::gpointer,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(WebView::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"notify::is-immersive-mode-enabled".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          notify_is_immersive_mode_enabled_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
+    }
+  }
+
   #[doc(alias = "is-loading")]
   fn connect_is_loading_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
     unsafe extern "C" fn notify_is_loading_trampoline<P: IsA<WebView>, F: Fn(&P) + 'static>(
@@ -3330,6 +3405,33 @@ pub trait WebViewExt: IsA<WebView> + 'static {
         c"notify::settings".as_ptr(),
         Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
           notify_settings_trampoline::<Self, F> as *const (),
+        )),
+        Box_::into_raw(f),
+      )
+    }
+  }
+
+  #[cfg(feature = "v2_50")]
+  #[cfg_attr(docsrs, doc(cfg(feature = "v2_50")))]
+  #[doc(alias = "theme-color")]
+  fn connect_theme_color_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+    unsafe extern "C" fn notify_theme_color_trampoline<P: IsA<WebView>, F: Fn(&P) + 'static>(
+      this: *mut ffi::WebKitWebView,
+      _param_spec: glib::ffi::gpointer,
+      f: glib::ffi::gpointer,
+    ) {
+      unsafe {
+        let f: &F = &*(f as *const F);
+        f(WebView::from_glib_borrow(this).unsafe_cast_ref())
+      }
+    }
+    unsafe {
+      let f: Box_<F> = Box_::new(f);
+      connect_raw(
+        self.as_ptr() as *mut _,
+        c"notify::theme-color".as_ptr(),
+        Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+          notify_theme_color_trampoline::<Self, F> as *const (),
         )),
         Box_::into_raw(f),
       )

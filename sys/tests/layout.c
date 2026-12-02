@@ -19,6 +19,8 @@ int main() {
     printf("%s;%zu;%zu\n", "WebKitBackForwardListItem", sizeof(WebKitBackForwardListItem), alignof(WebKitBackForwardListItem));
     printf("%s;%zu;%zu\n", "WebKitBackForwardListItemClass", sizeof(WebKitBackForwardListItemClass), alignof(WebKitBackForwardListItemClass));
     printf("%s;%zu;%zu\n", "WebKitCacheModel", sizeof(WebKitCacheModel), alignof(WebKitCacheModel));
+    printf("%s;%zu;%zu\n", "WebKitClipboardPermissionRequest", sizeof(WebKitClipboardPermissionRequest), alignof(WebKitClipboardPermissionRequest));
+    printf("%s;%zu;%zu\n", "WebKitClipboardPermissionRequestClass", sizeof(WebKitClipboardPermissionRequestClass), alignof(WebKitClipboardPermissionRequestClass));
     printf("%s;%zu;%zu\n", "WebKitColorChooserRequest", sizeof(WebKitColorChooserRequest), alignof(WebKitColorChooserRequest));
     printf("%s;%zu;%zu\n", "WebKitColorChooserRequestClass", sizeof(WebKitColorChooserRequestClass), alignof(WebKitColorChooserRequestClass));
     printf("%s;%zu;%zu\n", "WebKitContextMenu", sizeof(WebKitContextMenu), alignof(WebKitContextMenu));
@@ -42,6 +44,7 @@ int main() {
     printf("%s;%zu;%zu\n", "WebKitFaviconDatabase", sizeof(WebKitFaviconDatabase), alignof(WebKitFaviconDatabase));
     printf("%s;%zu;%zu\n", "WebKitFaviconDatabaseClass", sizeof(WebKitFaviconDatabaseClass), alignof(WebKitFaviconDatabaseClass));
     printf("%s;%zu;%zu\n", "WebKitFaviconDatabaseError", sizeof(WebKitFaviconDatabaseError), alignof(WebKitFaviconDatabaseError));
+    printf("%s;%zu;%zu\n", "WebKitFeatureStatus", sizeof(WebKitFeatureStatus), alignof(WebKitFeatureStatus));
     printf("%s;%zu;%zu\n", "WebKitFileChooserRequest", sizeof(WebKitFileChooserRequest), alignof(WebKitFileChooserRequest));
     printf("%s;%zu;%zu\n", "WebKitFileChooserRequestClass", sizeof(WebKitFileChooserRequestClass), alignof(WebKitFileChooserRequestClass));
     printf("%s;%zu;%zu\n", "WebKitFindController", sizeof(WebKitFindController), alignof(WebKitFindController));
@@ -133,6 +136,7 @@ int main() {
     printf("%s;%zu;%zu\n", "WebKitUserStyleLevel", sizeof(WebKitUserStyleLevel), alignof(WebKitUserStyleLevel));
     printf("%s;%zu;%zu\n", "WebKitWebContext", sizeof(WebKitWebContext), alignof(WebKitWebContext));
     printf("%s;%zu;%zu\n", "WebKitWebContextClass", sizeof(WebKitWebContextClass), alignof(WebKitWebContextClass));
+    printf("%s;%zu;%zu\n", "WebKitWebExtensionMatchPatternError", sizeof(WebKitWebExtensionMatchPatternError), alignof(WebKitWebExtensionMatchPatternError));
     printf("%s;%zu;%zu\n", "WebKitWebExtensionMode", sizeof(WebKitWebExtensionMode), alignof(WebKitWebExtensionMode));
     printf("%s;%zu;%zu\n", "WebKitWebInspector", sizeof(WebKitWebInspector), alignof(WebKitWebInspector));
     printf("%s;%zu;%zu\n", "WebKitWebInspectorClass", sizeof(WebKitWebInspectorClass), alignof(WebKitWebInspectorClass));
@@ -152,5 +156,9 @@ int main() {
     printf("%s;%zu;%zu\n", "WebKitWebsitePoliciesClass", sizeof(WebKitWebsitePoliciesClass), alignof(WebKitWebsitePoliciesClass));
     printf("%s;%zu;%zu\n", "WebKitWindowProperties", sizeof(WebKitWindowProperties), alignof(WebKitWindowProperties));
     printf("%s;%zu;%zu\n", "WebKitWindowPropertiesClass", sizeof(WebKitWindowPropertiesClass), alignof(WebKitWindowPropertiesClass));
+    printf("%s;%zu;%zu\n", "WebKitXRPermissionRequest", sizeof(WebKitXRPermissionRequest), alignof(WebKitXRPermissionRequest));
+    printf("%s;%zu;%zu\n", "WebKitXRPermissionRequestClass", sizeof(WebKitXRPermissionRequestClass), alignof(WebKitXRPermissionRequestClass));
+    printf("%s;%zu;%zu\n", "WebKitXRSessionFeatures", sizeof(WebKitXRSessionFeatures), alignof(WebKitXRSessionFeatures));
+    printf("%s;%zu;%zu\n", "WebKitXRSessionMode", sizeof(WebKitXRSessionMode), alignof(WebKitXRSessionMode));
     return 0;
 }
